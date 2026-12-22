@@ -13217,7 +13217,7 @@ var M10A=(function(){
       }catch(e){ c.setAttribute('data-fbcard','err '+String(e).slice(0,60)); } }
       c.setAttribute('data-f23row',(hh<=RW?'row23':'over23_'+hh)+' fs'+fs+' y'+y+' qb'+Math.round(qb)); }catch(e){} };
     (function(){ try{ if(document.getElementById('fb6aP3')) return; var st=document.createElement('style'); st.id='fb6aP3'; var K='html body #m9_app #m9_cel#m9_cel#m9_cel:not([hidden])'; st.textContent=K+'[data-fbp2="flex"]{display:flex!important;} '+K+'[data-fbp2="block"]{display:block!important;}'; (document.head||document.documentElement).appendChild(st); }catch(e){} })(); var p3Clr=function(c){ try{ ['display','text-align','width','max-width','padding-left','padding-right','box-sizing','white-space','text-wrap'].forEach(function(p){ c.style.removeProperty(p); }); [].slice.call(c.querySelectorAll('b,span')).forEach(function(k){ k.style.removeProperty('display'); k.style.removeProperty('white-space'); }); ['data-fbp2','data-fbcard','data-fbscr','data-f23fs'].forEach(function(a){ c.removeAttribute(a); }); }catch(e){} };   /* FB6-A ROW P3: P1/P2 touch the card only while the engine shows it for the current screen */
-    setInterval(function(){ var c=document.getElementById('m9_cel'); if(c&&c.hidden){ if(c.hasAttribute('data-fbp2')||c.hasAttribute('data-fbscr')||c.hasAttribute('data-fbcard')) p3Clr(c); return; } if(c&&c.hasAttribute('data-fbscr')){ var R3=[].slice.call(document.querySelectorAll('#m9_stage .m10K_bookpage[data-bkw2]')).pop(); if(!R3||(R3.getAttribute('data-bkw2')||'')!==c.getAttribute('data-fbscr')) p3Clr(c); } if(c&&!vis(c)) c.removeAttribute('data-f23fs'); fit(); },60); }catch(e){} })();
+    setInterval(function(){ var c=document.getElementById('m9_cel'); if(c&&c.hidden){ if(c.hasAttribute('data-fbp2')||c.hasAttribute('data-fbscr')||c.hasAttribute('data-fbcard')) p3Clr(c); return; } if(c&&c.hasAttribute('data-fbscr')){ var R3=[].slice.call(document.querySelectorAll('#m9_stage .m10K_bookpage[data-bkw2]')).pop(); if(!R3||(R3.getAttribute('data-bkw2')||'')!==c.getAttribute('data-fbscr')) p3Clr(c); } if(c&&!vis(c)) c.removeAttribute('data-f23fs'); fit(); },60); window.__f23Fit=fit;   /* FLICKA1 */ }catch(e){} })();
 
 ;(function(){ try{ if(window.bkW3A===false) return; var busy=false;   /* W3 ROW 4 */
   var clamp=function(){ if(busy) return; var c=document.getElementById('s3bxCard'); if(!c||innerWidth<600) return;
@@ -13381,7 +13381,7 @@ var M10A=(function(){
         c.setAttribute('data-fb13','d hit '+hit+'band'+Math.round(band)+' room'+Math.round(room)+' H'+Math.round(H)); c._fb13T=null; return null; }
       c._fb13T=null; c.setAttribute('data-fb13','d band'+Math.round(band)+' room'+Math.round(room)+' H'+Math.round(H)); return null;
     }catch(e){ try{ c.setAttribute('data-fb13','err '+String(e).slice(0,60)); }catch(x){} return null; } };
-    setInterval(function(){ try{ var c=document.getElementById('m9_cel'); if(!c||c.hidden||!c.getClientRects().length||c.getBoundingClientRect().width<2){ if(c){ c._fb13T=null; } clrB(); return; }
+    var fb13Run=function(){ try{ var c=document.getElementById('m9_cel'); if(!c||c.hidden||!c.getClientRects().length||c.getBoundingClientRect().width<2){ if(c){ c._fb13T=null; } clrB(); return; }   /* FLICKA1 */
       if(innerWidth<1200||window.bkFb13A===false) return; var R=[].slice.call(document.querySelectorAll('#m9_stage .m10K_bookpage[data-bkw2]')).pop(); if(!R) return;
       if(c._fb13T==null||c._fb13S!==(R.getAttribute('data-bkw2')||'')){ var pn=document.getElementById('m9_panel'); if(!vis(pn)) return; var pr=pn.getBoundingClientRect(), qb=pr.top+4, q=document.getElementById('m9_q');
         if(q&&vis(q)) [].slice.call(q.querySelectorAll('.m9Qs')).concat([q]).forEach(function(e){ var r=e.getBoundingClientRect(); if(r.height>1) qb=Math.max(qb,r.bottom); });
@@ -13389,7 +13389,75 @@ var M10A=(function(){
         var y=window.__fb13Y(c,R,pr,qb,c.offsetHeight); if(y==null) return; if(c._fb13T==null){ c._fb13T=y; c._fb13S=R.getAttribute('data-bkw2')||''; } }
       var r=c.getBoundingClientRect(), d=c._fb13T-r.top;
       if(Math.abs(d)>1){ var t0=parseFloat(c.style.top); if(isNaN(t0)) t0=parseFloat(getComputedStyle(c).top)||0; c.style.setProperty('top',(t0+d).toFixed(1)+'px','important'); }
-    }catch(e){} },30);
+    }catch(e){} }; window.__fb13Run=fb13Run; setInterval(fb13Run,30);   /* FLICKA1 */
+  }catch(e){} })();
+
+  /* FLICKA2 (lane SITE-M10-W24-FLICKFIX-A 2026-12-21): the praise card is PLACED in the same task in which it is SHOWN - fit() and the FB13 step
+     run in a MutationObserver microtask (before any paint) until the card stands still; no frame shows it at the engine's top place. */
+  ;(function(){ try{ if(window.__flickA2) return; window.__flickA2=1;
+    var settle=function(c){ if(window.FLICKA1===false||!c||c.hidden||!c.getClientRects().length) return; var p=null, k=0;
+      for(;k<6;k++){ try{ if(window.__f23Fit) window.__f23Fit(); }catch(e){} try{ if(window.__fb13Run) window.__fb13Run(); }catch(e){}
+        var r=c.getBoundingClientRect(); if(p&&Math.abs(r.top-p.top)<1&&Math.abs(r.left-p.left)<1&&Math.abs(r.height-p.height)<1&&Math.abs(r.width-p.width)<1) break; p=r; }
+      c.setAttribute('data-flicka2','k'+k); };
+    var el=null, was=true, tx='', mo=new MutationObserver(function(){ var c=el; if(!c) return; var h=c.hidden||!c.getClientRects().length, t=c.textContent||'';
+      if(!h&&(was||t!==tx)) settle(c); was=h; tx=t; });
+    var bind=function(){ var c=document.getElementById('m9_cel'); if(c&&c!==el){ if(el) mo.disconnect(); el=c; was=c.hidden; tx=c.textContent||''; mo.observe(c,{attributes:true,attributeFilter:['hidden','class','style'],childList:true,subtree:true,characterData:true}); } };
+    bind(); setInterval(bind,200); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind);
+  }catch(e){} })();
+  /* FLICKA3 (lane SITE-M10-W24-FLICKFIX-A2 2026-12-21): STABLE-REVEAL GUARD - a card or arrow is shown only when its box has settled (<=300 ms). */
+  ;(function(){ try{ if(window.__flickA3) return; window.__flickA3=1; window.__flka3Log=[];
+    var SEL='#m9_cel,#m9_next,#w3NotYet,.m9NoY3,.m9No3,.m10sGameCard,.m10sCard', D=new Map();
+    var up=function(e){ if(!e.isConnected||e.hidden||!e.getClientRects().length) return false; return getComputedStyle(e).display!=='none'; };
+    var key=function(e){ var r=e.getBoundingClientRect(); if(e.id==='m9_next') return Math.round(r.left+r.width/2)+','+Math.round(r.top+r.height/2);
+      return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(); };
+    var nm=function(e){ return e.id?('#'+e.id):('.'+String(e.className).split(' ')[0]); };
+    var reveal=function(e,d,why){ if(!d.g) return; d.g=0; var ms=Math.round(performance.now()-d.t0);
+      if(e.style.getPropertyValue('visibility')==='hidden'&&e.style.getPropertyPriority('visibility')==='important'){ if(d.ov) e.style.setProperty('visibility',d.ov,d.op); else e.style.removeProperty('visibility'); }
+      e.setAttribute('data-flicka3',why+ms); if(why!=='gone'){ window.__flka3Log.push([nm(e),ms,why]); if(e.id==='m9_cel') window.__flka3CelR=performance.now(); } if(window.__flka3Log.length>400) window.__flka3Log.splice(0,200); };
+    /* FLICKA3N (lane FLICKFIX-A3 2026-12-21, s98 f): the win's Next arrow is shown 500 ms after the praise card is SHOWN (never under 400, never over 600 when the engine has it ready) - it waits for the card's own reveal */
+    var nxw=function(e,d,now){ if(e.id!=='m9_next'||window.FLICKA3N===false) return 0; var c=document.getElementById('m9_cel'), dc=c&&D.get(c); if(!c||!up(c)||!dc) return 0;
+      if(dc.g) return 1; var tR=window.__flka3CelR||0; if(!tR||now-tR>1500) return 0; if(now-tR<500) return 1; if(now-tR>=600){ reveal(e,d,'n6'); return 2; } if(d.n>=2&&now-d.ks>=65){ reveal(e,d,'n5'); return 2; } return 1; };
+    var once=function(e,d){ if(!d.g) return 2; if(!up(e)){ reveal(e,d,'gone'); return 2; } var now=performance.now(), k=key(e);
+      if(k!==d.k){ d.k=k; d.ks=now; d.n=0; } else d.n++;
+      var w=nxw(e,d,now); if(w) return w;
+      if(now-d.t0>=300){ reveal(e,d,'lim'); return 2; } if(d.n>=2&&now-d.ks>=65){ reveal(e,d,'ok'); return 2; } return 1; };
+    var step=function(e,d){ if(once(e,d)===1) requestAnimationFrame(function(){ step(e,d); }); };
+    var guard=function(e,d){ d.t0=performance.now(); d.k=key(e); d.ks=d.t0; d.n=0; if(d.g) return; d.g=1;
+      d.ov=e.style.getPropertyValue('visibility'); d.op=e.style.getPropertyPriority('visibility'); e.style.setProperty('visibility','hidden','important');
+      e.setAttribute('data-flicka3','w'); requestAnimationFrame(function(){ step(e,d); }); setTimeout(function(){ if(d.g){ if(e.id==='m9_next'&&window.FLICKA3N!==false){ (function lp(){ if(d.g&&once(e,d)===1) setTimeout(lp,16); })(); return; } if(up(e)) reveal(e,d,'lim'); else reveal(e,d,'gone'); } },310); };
+    var scan=function(){ if(window.FLICKA3===false) return; var L=document.querySelectorAll(SEL);
+      for(var i=0;i<L.length;i++){ var e=L[i], d=D.get(e); if(!d){ d={s:false,t:'',g:0}; D.set(e,d); } var s=up(e), t=e.id==='m9_next'?'':(e.textContent||'');
+        if(s&&(!d.s||t!==d.t)) guard(e,d); d.s=s; d.t=t; } };
+    var start=function(){ new MutationObserver(scan).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','class','style']}); scan(); };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+  }catch(e){} })();
+  if(window.FLICKA5===undefined) window.FLICKA5=false;   /* FLICKA5 default OFF (lane FLICKFIX-A4) */
+  /* FLICKA5 (lane SITE-M10-W24-FLICKFIX-A3 2026-12-21; the director's row 4): AT TV SIZE (frame 1400-1999, landscape) a week 2-4 book screen is shown
+     only in its FINAL form: from the first frame of a new screen (data-bkw2 + size) the board (.m10Area) and the tile row (.m10Ch) are clipped away
+     (clip-path only - every box, place and measure the placers read is unchanged; the question lines show at once) until the BIG8 block has decided
+     the form (data-w3big set, its wait shortened to 220 ms at TV size - anchor A6) and every clip / tile box holds for >= 2 frames >= 65 ms (1.5 px),
+     hard limit 400 ms (week 4 screens: held for BIG8's decision, at most 900 ms); then shown in one frame. Switch window.FLICKA5=false. Log window.__flka5Log; root attribute data-flka5 '<ok|lim|gone><ms>'. */
+  ;(function(){ try{ if(window.__flickA5) return; window.__flickA5=1; window.__flka5Log=[];
+    var on=function(){ return window.FLICKA5!==false&&innerWidth>=1400&&innerWidth<=1999&&innerWidth>innerHeight; };
+    var vis=function(e){ if(!e||!e.isConnected||!e.getClientRects().length) return false; var c=getComputedStyle(e); return c.display!=='none'&&c.visibility!=='hidden'; };
+    var root=function(){ return [].slice.call(document.querySelectorAll('#m9_stage .m10K_bookpage[data-bkw2]')).filter(vis).pop()||null; };
+    var parts=function(R){ var a=[]; for(var i=0;i<R.children.length;i++){ var c=R.children[i]; if(c.classList.contains('m10Area')||c.classList.contains('m10Ch')) a.push(c); } return a; };
+    var boxes=function(R){ var k=[]; [].forEach.call(R.querySelectorAll('.bkClip,.m10Ch,.m10Card'),function(e){ if(!e.getClientRects().length) return; var r=e.getBoundingClientRect(); k.push([r.left,r.top,r.width,r.height]); }); return k; };
+    var same=function(a,b){ if(!a||!b||a.length!==b.length) return false; for(var i=0;i<a.length;i++) for(var j=0;j<4;j++) if(Math.abs(a[i][j]-b[i][j])>1.5) return false; return true; };
+    var S=null, MO=null;
+    var show=function(why){ if(!S||S.done) return; S.done=1; var ms=Math.round(performance.now()-S.t0); S.P.forEach(function(p){ p.style.removeProperty('clip-path'); }); if(MO){ MO.disconnect(); MO=null; }
+      S.R.setAttribute('data-flka5',why+ms); window.__flka5Log.push([S.id,ms,why]); if(window.__flka5Log.length>300) window.__flka5Log.splice(0,150); };
+    var tick=function(){ try{ var R=root(); if(!R){ if(S&&!S.done) show('gone'); return; } var id=R.getAttribute('data-bkw2')||'', key=id+'|'+innerWidth+'x'+innerHeight;
+      if(!S||S.R!==R||S.key!==key){ if(S&&!S.done) show('gone'); S={R:R,key:key,id:id,t0:performance.now(),done:0,k:null,n:0,ks:0,big:0,P:[]};
+        if(!on()||!/^w[234]_/.test(id)||R._bkWon){ S.done=1; return; }
+        S.P=parts(R); S.P.forEach(function(p){ p.style.setProperty('clip-path','inset(50%)','important'); }); R.setAttribute('data-flka5','hold');
+        MO=new MutationObserver(function(){ if(S&&S.R===R&&(R.getAttribute('data-w3big')||'')) S.big=1; }); MO.observe(R,{attributes:true,attributeFilter:['data-w3big']}); }
+      if(S.done) return; var now=performance.now(), k=boxes(R);
+      if(same(k,S.k)) S.n++; else { S.k=k; S.n=0; S.ks=now; }
+      if(R._bkWon||now-S.t0>=900){ show('lim'); return; } if(now-S.t0>=400&&(S.big||!/^w4_/.test(S.id))){ show('lim'); return; }   /* week 4: the side form is decided late (the tiles' fade restarts, q1 ~700 ms) - held for BIG8's decision, at most 900 ms */
+      if((S.big||!document.querySelector('#m9_stage .m10Card'))&&S.n>=2&&now-S.ks>=65) show('ok');
+    }catch(e){} };
+    var loop=function(){ tick(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); setInterval(tick,16);
   }catch(e){} })();
 
   /* FB14 B (William F4/F5, 2026-12-10; lane SITE-M10-W2-FB14-A): tablet 1000-1199 px, w2_p17_q2 / q3 - the praise card stands on the panel's axis
@@ -15307,7 +15375,7 @@ function host(){
   function tileOf(id){ var r=null; ORDER.forEach(function(k){ (S[k].tiles||[]).forEach(function(t){ if(t.id===id) r=t; }); }); return r; }
   function frame(id){ if(frames[id]) return frames[id]; var f=document.createElement('iframe'); var t=tileOf(id);
     f.title=t?t.name:(S[id]||{}).label||id; f.allow='autoplay; fullscreen; microphone';   /* M10 P4 */
-    f.src=location.href.split('#')[0].split('?')[0]+'?r2dembed='+encodeURIComponent(id)+'&r2dwk='+encodeURIComponent(wkOpen); f.src+='&rev=20261221'; f.dataset.id=id; stage.insertBefore(f,load); frames[id]=f; return f; }
+    f.src=location.href.split('#')[0].split('?')[0]+'?r2dembed='+encodeURIComponent(id)+'&r2dwk='+encodeURIComponent(wkOpen); f.src+='&rev=20261222'; f.dataset.id=id; stage.insertBefore(f,load); frames[id]=f; return f; }
   /* v2: a pause is called straight into the frame when the browser allows it (same page over http) so it lands on the click itself;
      otherwise (file://) it goes by message carrying the click time and the frame puts the video back to that moment */
   function send(id,cmd){ var f=frames[id]; if(!(f&&f.contentWindow)) return; var at=Date.now();
@@ -16681,7 +16749,7 @@ M.findCard=function(){ return document.querySelector('.m10sGameCard'); };
 /* ---------------- THE PRAISE CARD: ONE WIDTH AND ONE PLACE PER SIZE (L15; Level B's contract row C6, director 21:1x) ----------------
    Each level's engine sized #m9_cel to its words (A: the text's own box; B and C: the content). From the frame on, the card is as wide as the
    activity (less 12 px on each side, at most 680 px) and centred on it, whatever it says - only its height follows the words. */
-function celFix(){ if(window.F28A_R1!==false&&window.__f25OwnsNow&&window.__f25OwnsNow()) return; /*F28A R1: f25A_r1 owns the card here (its width is its words)*/ var cel=document.getElementById('m9_cel'), app=document.getElementById('m9_app'), q=document.getElementById('m9_q'); if(!cel||!app||cel.hidden||!cel.getClientRects().length) return;
+function celFix(){ if(window.FLICKA4!==false&&innerWidth>=1400&&document.querySelector('#m9_stage [data-bkw2^="w4_"]')){ var c4=document.getElementById('m9_cel'); if(c4) c4.setAttribute('data-flicka4','book placer owns'); return; }   /* FLICKA4 (lane SITE-M10-W24-FLICKFIX-A2 2026-12-21): on week 4 book screens at TV / his screen size (>=1400) the book placer (FILL23A fit / W42PC / FB13 / FILL24A) ALONE places the praise card - celFix (app-centred, 680 wide) fought it and the card jumped left / right for the whole win */ if(window.F28A_R1!==false&&window.__f25OwnsNow&&window.__f25OwnsNow()) return; /*F28A R1: f25A_r1 owns the card here (its width is its words)*/ var cel=document.getElementById('m9_cel'), app=document.getElementById('m9_app'), q=document.getElementById('m9_q'); if(!cel||!app||cel.hidden||!cel.getClientRects().length) return;
   try{ var ar=app.getBoundingClientRect(), qr=(q&&q.getClientRects().length)?q.getBoundingClientRect():null, lb=document.getElementById('m9_listen'), lw=(lb&&!lb.hidden&&lb.getClientRects().length)?lb.getBoundingClientRect().width+8:0;
     var W=Math.round(Math.max(200,Math.min(ar.width-24,680))), cx=ar.left+ar.width/2; if(window.BA3_R1!==false&&innerWidth>=1100&&innerWidth<1400&&(/^\S+$/.test((cel.textContent||'').trim())||(window.W28_PILL!==false&&/^[A-Za-z]+ [A-Za-z]+!$/.test((cel.textContent||'').trim())))){ /*W28_PILL*/ var sv1=cel.style.getPropertyValue('width'), sp1=cel.style.getPropertyPriority('width'); cel.style.setProperty('width','max-content','important'); var nw1=cel.getBoundingClientRect().width; if(sv1) cel.style.setProperty('width',sv1,sp1); else cel.style.removeProperty('width'); if(nw1>40) W=Math.min(W,Math.ceil(nw1)+2); cel.setAttribute('data-ba3r1','hug '+W); }/*BA3_R1b*/   /* a constant per size (the Hear-it-again button shows and hides around a win - it must not move the card) */   /* centred on the activity (C's question line sits in a column: its centre is not the screen's) */
     /* measured, then corrected - each level scales or zooms its card or its stage its own way (C scales the activity; B zooms / scales stage
@@ -19066,7 +19134,7 @@ window.__s3turn=function(S,end){ try{ var M=window.M10Speak; if(!M||!M.turn||!S|
     var R=root(), IW=innerWidth;
     var hz4=window.__lfa4Hid; if(hz4&&(hz4._S!==S||!S||S.done||!hz4.isConnected||Date.now()-hz4._t>4000)){ hz4.style.removeProperty('opacity'); hz4.style.removeProperty('pointer-events'); window.__lfa4Hid=null; R&&R.setAttribute('data-lfa4p18','shown '+(Date.now()-hz4._t)+'ms'); }   /* LFA4 row 4: the p18 cards are shown only where BIG lays them */
     if(window.bkW3Big===false||!R||!/^w[234]_/.test(full(R))||IW<900){ if(S) clearAll(); return; }
-    var key=full(R)+'|'+IW+'x'+innerHeight, won=!!R._bkWon; var q1=/_q1(_|$)/.test(full(R)), lim=q1?3200:1100;
+    var key=full(R)+'|'+IW+'x'+innerHeight, won=!!R._bkWon; var q1=/_q1(_|$)/.test(full(R)), lim=q1?3200:1100; if(window.FLICKA5!==false&&innerWidth>=1400&&innerWidth<=1999&&innerWidth>innerHeight&&/^w[234]_/.test(full(R))) lim=0;   /* FLICKA5 (lanes FLICKFIX-A3/A4): at TV size BIG8 is the ONE OWNER of the board and the tile row - its form is decided at its first tick on the drawn screen (no wait for a still layout), under the FLICKA5 hold */
     if(!S||S.key!==key||S.R!==R){ clearAll(); clicked=false; clickedAns=false; S={key:key,R:R,t0:Date.now(),k0:Date.now(),sig:'',done:false,els:[],tg:[]}; }
     try{ p2tick(R,IW,key,won,clickedAns); }catch(x){ try{ LOG.push('P2 err '+x); }catch(_){} }
     if(!S.done&&(q1?clickedAns:clicked)){ S.done=true; S.held=true; R.setAttribute('data-w3big','BIG keep late-answered'); LOG.push(full(R)+' BIG keep late'); return; }
@@ -19763,7 +19831,7 @@ window.W3LK8_SW={"T1": 1, "T1Q": "1-4", "T1W": 1200, "T2A": 0, "T2AH": 36, "T2AG
   setInterval(function(){ try{
     var R=root(), IW=innerWidth; if(!R||!/^w[234]_/.test(full(R))){ if(window.__lk8off){ window.bkW3Big=undefined; window.__lk8off=0; } if(S) clearAll(); return; }
     var on8=!!R&&(/^w3_p2(4|5|6|7)_q1(_|$)/.test(full(R))||/^w[24]_p\d+_q1(_|$)/.test(full(R)))&&!(window.W24A11_P2!==false&&/^w2_p18_q1(_|$)/.test(full(R)))&&IW>=(/^w[24]_/.test(full(R))?(window.W4Q1W||1000):(Q8.Q1W||1200)); if(on8&&window.bkW3Big!==false){ window.bkW3Big=false; window.__lk8off=1; } if(!on8&&window.__lk8off){ window.bkW3Big=undefined; window.__lk8off=0; } if(!on8){ if(S) clearAll(); return; }
-    var key=full(R)+'|'+IW+'x'+innerHeight, won=!!R._bkWon; var q1=/_q1(_|$)/.test(full(R)), lim=q1?3200:1100;
+    var key=full(R)+'|'+IW+'x'+innerHeight, won=!!R._bkWon; var q1=/_q1(_|$)/.test(full(R)), lim=q1?3200:1100; if(window.FLICKA5!==false&&innerWidth>=1400&&innerWidth<=1999&&innerWidth>innerHeight&&/^w[234]_/.test(full(R))) lim=0;   /* FLICKA5 (lanes FLICKFIX-A3/A4): at TV size BIG8 is the ONE OWNER of the board and the tile row - its form is decided at its first tick on the drawn screen (no wait for a still layout), under the FLICKA5 hold */
     if(!S||S.key!==key||S.R!==R){ clearAll(); clicked=false; clickedAns=false; S={key:key,R:R,t0:Date.now(),k0:Date.now(),sig:'',done:false,els:[],tg:[]}; }
     try{ p2tick(R,IW,key,won,clickedAns); }catch(x){ try{ LOG.push('P2 err '+x); }catch(_){} }
     if(!S.done&&(q1?clickedAns:clicked)){ S.done=true; S.held=true; R.setAttribute('data-w3big','BIG keep late-answered'); LOG.push(full(R)+' BIG keep late'); return; }
@@ -20727,7 +20795,7 @@ html.fixa21Pill #m9_bubbles{visibility:hidden!important;}
  var cur='', t0=0, done=false;
  setInterval(function(){ try{ var g=document.getElementById('m9_stage'); if(!g) return; if(window.W4HOLD===false){ g.classList.remove('w4hold'); return; }
   var rs=[].slice.call(g.querySelectorAll('.m10K_bookpage[data-bkw2]')).filter(vis), r=rs.pop(), id=r?String(r.getAttribute('data-bkw2')||''):'';
-  var on=/^w[24]_p\d+_q1(_|$)/.test(id)&&innerWidth>=(window.W4Q1W||1000);
+  var on=/^w[24]_p\d+_q1(_|$)/.test(id)&&innerWidth>=(window.W4Q1W||1000); if(window.FLICKA5!==false&&innerWidth>=1400&&innerWidth<=1999&&innerWidth>innerHeight) on=false;   /* FLICKA5 A7 (lane FLICKFIX-A4): at TV size W4HOLD's opacity fade of the board and tiles stands aside - the FLICKA5 hold shows them once, in their final form */
   if(id!==cur){ cur=id; t0=Date.now(); done=!on; }
   if(!on||done){ g.classList.remove('w4hold'); return; }
   var b=String(r.getAttribute('data-w3big')||''), el=Date.now()-t0;
@@ -20775,7 +20843,7 @@ window.__f27L=function(sid,dy){ try{ var D=document.documentElement; var k=sid+'
   return st.lock; }catch(e){ return dy; } };
 </script>
 <script id="w24A9">/* SITE-M10-W24-FIX9-A (12/14): the praise pill on week 4's box screens - one fixed target (set by w24A7 from the box's natural place), applied by the pill placer FILL23A and by w24A7. Off: window.W24A9=false */
-window.__w24a9Put=function(c){ try{ var T=window.__w24a9T; if(window.W24A9===false||!T||!c||c.hidden) return;
+window.__w24a9Put=function(c){ try{ var T=window.__w24a9T; if(window.W24A9===false||!T||!c||c.hidden) return; if(window.FLICKA4!==false&&innerWidth>=1400){ var s5=document.querySelector('#m9_stage [data-bkw2^="w4_"]'); if(s5&&/_q\d/.test(s5.getAttribute('data-bkw2')||'')){ c.setAttribute('data-flicka4','w24a9 off on q'); return; } }   /* FLICKA4 (lane FLICKFIX-A2): on week 4 QUESTION screens at >=1400 the box target of W24A9 (x 768 / t 265) fought the book placer (panel centre / t 250) - the book placer owns; box screens keep W24A9 */
   c.style.setProperty('translate','none','important'); c.style.setProperty('margin','0','important'); c.__w9on=1;
   for(var i=0;i<3;i++){ var r=c.getBoundingClientRect(); var dyy=T.t-r.top, dxx=(T.x-r.width/2)-r.left; if(Math.abs(dyy)<=1&&Math.abs(dxx)<=1) break;
     var t0=parseFloat(c.style.top); if(isNaN(t0)) t0=r.top; var l0=parseFloat(c.style.left); if(isNaN(l0)) l0=r.left;
@@ -20804,7 +20872,7 @@ window.__a17L=function(sid,dy,pu,qok,qb,ab,prev){ try{ var D=document.documentEl
   var uni=function(a){ if(!a.length) return null; var u={l:1e9,r:-1e9,t:1e9,b:-1e9}; a.forEach(function(r){ u.l=Math.min(u.l,r.l); u.r=Math.max(u.r,r.r); u.t=Math.min(u.t,r.t); u.b=Math.max(u.b,r.b); }); return u; };
   var LOG=window.__w24a7Log=window.__w24a7Log||[]; var last='';
   var tick=function(){ try{
-    if(window.W24A7===false) return;
+    if(window.W24A7===false) return; if(window.FLICKA5!==false&&innerWidth>=1400&&innerWidth<=1999&&innerWidth>innerHeight){ var R8=[].slice.call(document.querySelectorAll('[data-bkw2]')).filter(vis)[0], s8=R8?String(R8.getAttribute('data-bkw2')||''):''; if(/^w4_p\d+_q/.test(s8)){ [].forEach.call(R8.querySelectorAll('*'),function(el){ if(el.__w24t) setT(el,0,0); }); R8.setAttribute('data-flka8','w24a7 aside'); return; } }   /* FLICKA5 A8 (lane FLICKFIX-A4): ONE OWNER - on week 4 question screens at TV size W24A7 (transform on the tile row / board) stands aside for good; BIG8 owns them */
     var R=[].slice.call(document.querySelectorAll('[data-bkw2]')).filter(vis)[0], s=sidOf(R);
     try{ var c9=document.getElementById('m9_cel'); var b9s=(window.W24A9!==false)&&(/^w4_p(28|29|30|32|34)_box$/.test(s)||s==='w4_p35_q1'||/^w4_p28_/.test(s)); if(c9&&c9.__w9on&&!b9s){ c9.style.removeProperty('translate'); c9.__w9on=0; c9._w9k=''; c9.removeAttribute('data-w24a9'); window.__w24a9T=null; } }catch(e9){}
     var pieces=R?[].slice.call(R.querySelectorAll('.bkW2')).filter(vis):[];
